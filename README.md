@@ -16,7 +16,14 @@ Penelitian ini bertujuan untuk menganalisis hubungan antara kebiasaan menonton v
 - Identifikasi pencilan menggunakan metode IQR
 
 ## Struktur Repository
-- `data/` — Data hasil kuesioner
-- `analisis/` — Hasil pengolahan dan analisis data
-- `dokumentasi/` — Poster infografis penelitian
+data_responden.xlsx
+    — Data hasil kuesioner
+
+analisis/
+    — README.md
+    — hasil_analisis_statistik.xlsx
+
+dokumentasi/
+    — README.md
+    — Poster_Infografis.pdf
 
