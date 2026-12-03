@@ -132,7 +132,14 @@ def main():
 
     data["Y1"] = ubah_ke_angka(jawaban["Y1"], SKALA_Y1, "Y1")
     data["Y2"] = ubah_ke_angka(jawaban["Y2"], SKALA_Y2, "Y2")
-    data["Y3"] = ubah_ke_angka(jawaban["Y3"], SKALA_X, "Y3")
+    skala_y3 = {
+        "tidak pernah": 1,
+        "jarang": 2,
+        "netral": 3,
+        "sering": 4,
+        "sangat sering": 5,
+    }
+    data["Y3"] = ubah_ke_angka(jawaban["Y3"], skala_y3, "Y3")
     data["Y4"] = ubah_ke_angka(jawaban["Y4"], SKALA_Y4, "Y4")
 
     # Reverse coding Y3: skor tinggi berarti konsentrasi lebih baik.
