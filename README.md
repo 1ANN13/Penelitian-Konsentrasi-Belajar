@@ -6,8 +6,8 @@ Penelitian ini bertujuan untuk menganalisis hubungan antara kebiasaan menonton v
 ## Data Penelitian
 - Jumlah responden: 54 mahasiswa
 - Metode pengumpulan data: Kuesioner
-- Variabel X: Kebiasaan menonton short-form video
-- Variabel Y: Konsentrasi belajar
+- Variabel X (X1-X3): Kebiasaan menonton short-form video
+- Variabel Y (Y1-Y4): Konsentrasi belajar
 
 ## Metode Analisis
 - Statistik deskriptif
