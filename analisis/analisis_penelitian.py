@@ -2,21 +2,34 @@
 Analisis penelitian: Hubungan Kebiasaan Menonton Short-Form Video
 dengan Konsentrasi Belajar Mahasiswa.
 
-Cara menjalankan:
-1. Letakkan file data_responden.xlsx di folder utama repository.
-2. Install dependensi: pip install pandas openpyxl scipy
-3. Jalankan dari terminal: python analisis/analisis_penelitian.py
-
 Urutan kolom pada file Excel:
 A = Timestamp, B = Program Studi, C = Platform,
 D-J = jawaban X1, X2, X3, Y1, Y2, Y3, Y4.
 """
 
 from pathlib import Path
+import importlib
 import sys
 
-import pandas as pd
-from scipy.stats import spearmanr
+try:
+    pd = importlib.import_module("pandas")
+except ModuleNotFoundError as error:
+    if error.name != "pandas":
+        raise
+    sys.exit(
+        "Dependensi pandas belum terpasang. Jalankan: "
+        "python -m pip install pandas openpyxl scipy"
+    )
+
+try:
+    spearmanr = importlib.import_module("scipy.stats").spearmanr
+except ModuleNotFoundError as error:
+    if error.name != "scipy":
+        raise
+    sys.exit(
+        "Dependensi scipy belum terpasang. Jalankan: "
+        "python -m pip install pandas openpyxl scipy"
+    )
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE_DATA = ROOT / "data_responden.xlsx"
@@ -48,6 +61,7 @@ SKALA_Y2 = {
 
 SKALA_Y4 = {
     "tidak bisa fokus": 1,
+    "tidak bisa fokus ( ter distract)": 1,
     "susah untuk fokus": 2,
     "lumayan": 3,
     "mampu": 4,
@@ -61,16 +75,23 @@ def normalisasi(teks):
 
 def ubah_ke_angka(kolom, kamus, nama_variabel):
     """Mengubah jawaban kategori menjadi skor numerik."""
-    hasil = kolom.map(lambda nilai: kamus.get(normalisasi(nilai)))
-    if hasil.isna().any():
-        tidak_dikenal = sorted(
-            kolom[hasil.isna()].dropna().astype(str).unique().tolist()
-        )
+    hasil = kolom.map(
+        lambda nilai: float("nan")
+        if pd.isna(nilai)
+        else kamus.get(normalisasi(nilai))
+    )
+
+    tidak_dikenal = sorted(
+        kolom[kolom.notna() & hasil.isna()].astype(str).unique().tolist()
+    )
+
+    if tidak_dikenal:
         raise ValueError(
             f"Ada jawaban {nama_variabel} yang belum memiliki kode: "
             f"{tidak_dikenal}. Periksa ejaan kategori di file Excel."
         )
-    return hasil.astype(int)
+
+    return hasil.astype(float)
 
 
 def cronbach_alpha(data):
@@ -162,7 +183,7 @@ def main():
     hasil_korelasi = []
     for x in variabel_x:
         for y in variabel_y:
-            r_s, p_value = spearmanr(data[x], data[y])
+            r_s, p_value = spearmanr(data[x], data[y], nan_policy="omit")
             hasil_korelasi.append(
                 {"Pasangan": f"{x}-{y}", "r_s": r_s, "p_value": p_value}
             )
@@ -180,7 +201,7 @@ def main():
     )
 
     print("\n=== RELIABILITAS CRONBACH'S ALPHA ===")
-    alpha = cronbach_alpha(data[variabel_y])
+    alpha = cronbach_alpha(data[variabel_y].dropna())
     print(f"Cronbach's Alpha = {alpha:.6f}")
 
     print("\n=== IDENTIFIKASI PENCILAN METODE IQR ===")
@@ -217,3 +238,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
