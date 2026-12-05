@@ -21,7 +21,7 @@ data_responden.xlsx
 
 analisis/
     — README.md
-    — hasil_analisis_Python.py
+    — analisis_penelitian.py
     — hasil_analisis_statistik.xlsx
 
 dokumentasi/
