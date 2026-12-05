@@ -21,6 +21,7 @@ data_responden.xlsx
 
 analisis/
     — README.md
+    — hasil_analisis_Python.py
     — hasil_analisis_statistik.xlsx
 
 dokumentasi/
